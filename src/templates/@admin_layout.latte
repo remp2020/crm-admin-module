@@ -28,7 +28,13 @@
   <script type="text/javascript" src="{$basePath}/layouts/admin/js/jquery.autosize.js"></script>
   <script type="text/javascript" src="{$basePath}/layouts/admin/ace/ace/ace.js"></script>
   <script type="text/javascript" src="{$basePath}/layouts/admin/ace/jquery-ace.min.js"></script>
-  <script type="text/javascript" src="{$basePath}/layouts/admin/dist/js/admin-module.min.js?v6"></script>
+  <script>
+    window.crmAdmin = window.crmAdmin || {};
+    window.crmAdmin.i18n = {
+      copiedToClipboard: {_"system.copied_to_clipboard"}
+    };
+  </script>
+  <script type="text/javascript" src="{$basePath}/layouts/admin/dist/js/admin-module.min.js?v7"></script>
   <link href="{$basePath}/layouts/admin/dist/css/admin-module.min.css?v1" rel="stylesheet">
 
   <style>
