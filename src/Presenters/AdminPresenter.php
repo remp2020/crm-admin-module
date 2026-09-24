@@ -98,7 +98,7 @@ class AdminPresenter extends BasePresenter
 
     public function adminFilterSubmitted($form, $values)
     {
-        $this->redirect($this->action, array_map(function ($item) {
+        $this->redirect($this->getAction(), array_map(function ($item) {
             if ($item === '' || $item === []) {
                 return null;
             }

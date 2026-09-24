@@ -38,8 +38,8 @@ class AuditLogAdminPresenter extends AdminPresenter
         [$records, $hasFilter] = $this->getFilteredLogs();
 
         $this->template->hasFilter = $hasFilter;
-        $this->template->createdAtFrom = $this->request->getParameter('created_at_from');
-        $this->template->createdAtTo = $this->request->getParameter('created_at_to');
+        $this->template->createdAtFrom = $this->getRequest()->getParameter('created_at_from');
+        $this->template->createdAtTo = $this->getRequest()->getParameter('created_at_to');
 
         if (!$hasFilter) {
             return;
@@ -101,11 +101,11 @@ class AuditLogAdminPresenter extends AdminPresenter
 
         $form->onSuccess[] = [$this, 'adminFilterSubmitted'];
         $form->setDefaults([
-            'table' => $this->request->getParameter('table'),
-            'signature' => $this->request->getParameter('signature'),
-            'operation' => $this->request->getParameter('operation'),
-            'created_at_from' => $this->request->getParameter('created_at_from'),
-            'created_at_to' => $this->request->getParameter('created_at_to'),
+            'table' => $this->getRequest()->getParameter('table'),
+            'signature' => $this->getRequest()->getParameter('signature'),
+            'operation' => $this->getRequest()->getParameter('operation'),
+            'created_at_from' => $this->getRequest()->getParameter('created_at_from'),
+            'created_at_to' => $this->getRequest()->getParameter('created_at_to'),
         ]);
         return $form;
     }
@@ -115,23 +115,23 @@ class AuditLogAdminPresenter extends AdminPresenter
         $hasFilter = false;
 
         $auditRecords = $this->auditLogRepository->getTable();
-        if (($value = $this->request->getParameter('table')) !== null) {
+        if (($value = $this->getRequest()->getParameter('table')) !== null) {
             $hasFilter = true;
             $auditRecords->where('table_name', $value);
         }
-        if (($value = $this->request->getParameter('signature')) !== null) {
+        if (($value = $this->getRequest()->getParameter('signature')) !== null) {
             $hasFilter = true;
             $auditRecords->where('signature', $value);
         }
-        if (($value = $this->request->getParameter('operation')) !== null) {
+        if (($value = $this->getRequest()->getParameter('operation')) !== null) {
             $hasFilter = true;
             $auditRecords->where('operation', $value);
         }
-        if (($value = $this->request->getParameter('created_at_from')) !== null) {
+        if (($value = $this->getRequest()->getParameter('created_at_from')) !== null) {
             $hasFilter = true;
             $auditRecords->where('created_at > ?', $value);
         }
-        if (($value = $this->request->getParameter('created_at_to')) !== null) {
+        if (($value = $this->getRequest()->getParameter('created_at_to')) !== null) {
             $hasFilter = true;
             $auditRecords->where('created_at < ?', $value);
         }
