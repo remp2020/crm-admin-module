@@ -6,13 +6,14 @@ use Crm\AdminModule\Components\AdminMenu\AdminMenuFactoryInterface;
 use Crm\AdminModule\Events\AdminRequestInsecureEvent;
 use Crm\AdminModule\Forms\ChangeLocaleFormFactory;
 use Crm\AdminModule\Helpers\SecuredAdminAccess;
+use Crm\ApplicationModule\Models\Widget\AdminWidgetContextInterface;
 use Crm\ApplicationModule\Presenters\BasePresenter;
 use Crm\UsersModule\Repositories\UsersRepository;
 use Nette\Application\Attributes\Persistent;
 use Nette\Application\ForbiddenRequestException;
 use Nette\DI\Attributes\Inject;
 
-class AdminPresenter extends BasePresenter
+class AdminPresenter extends BasePresenter implements AdminWidgetContextInterface
 {
     #[Persistent]
     public $state;
